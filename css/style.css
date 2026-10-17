@@ -35,7 +35,7 @@ body {
 main {
   max-width: 560px;
   margin: 0 auto;
-  padding: 32px 16px 64px;
+  padding: calc(32px + env(safe-area-inset-top)) 16px calc(64px + env(safe-area-inset-bottom));
 }
 button { font: inherit; color: inherit; cursor: pointer; }
 h2 { font-size: 0.95rem; color: var(--muted); font-weight: 600; margin: 0 0 12px; }
@@ -83,6 +83,17 @@ h2 { font-size: 0.95rem; color: var(--muted); font-weight: 600; margin: 0 0 12px
 .roll:active { transform: translateY(1px); }
 .roll:disabled { opacity: 0.7; }
 
+.install {
+  display: block;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 10px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: none;
+  color: var(--muted);
+}
+
 .actions { display: flex; gap: 8px; margin-bottom: 8px; }
 .btn {
   flex: 1;
@@ -119,6 +130,14 @@ h2 { font-size: 0.95rem; color: var(--muted); font-weight: 600; margin: 0 0 12px
 }
 .chip[aria-pressed="true"] { background: var(--on); color: var(--on-ink); border-color: var(--on); }
 .chip.custom { border-style: dashed; }
+.chip-del {
+  margin-left: -10px;
+  padding: 6px 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
 
 .hint { font-size: 0.8rem; color: var(--muted); margin: 0 0 12px; }
 

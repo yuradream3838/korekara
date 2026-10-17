@@ -24,3 +24,15 @@ python3 -m http.server 8000
 ```
 
 GitHub Pages などにそのまま置いても動きます。
+
+## スマホにインストールする
+
+PWA なので、HTTPS で公開すればホーム画面に追加してアプリとして使えます（オフラインでも動きます）。
+
+1. GitHub の Settings → Pages で「Deploy from a branch」を選び、ブランチとフォルダ（`/ (root)`）を指定して保存
+2. 数分後に `https://yuradream3838.github.io/korekara/` で公開される
+3. スマホでそのURLを開く
+   - **iPhone（Safari）**: 共有ボタン → 「ホーム画面に追加」
+   - **Android（Chrome）**: 画面の「ホーム画面に追加する」ボタン、またはメニュー → 「アプリをインストール」
+
+アプリのファイルを更新したら、`sw.js` の `VERSION` を上げると、インストール済みの端末にも新しい版が届きます。

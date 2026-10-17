@@ -2,8 +2,15 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f4efe6" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1916" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="これから" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <title>これから</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
@@ -19,6 +26,7 @@
       </section>
 
       <button id="roll" class="roll">きめる</button>
+      <button id="install" class="install" hidden>ホーム画面に追加する</button>
 
       <div id="actions" class="actions" hidden>
         <button id="decide" class="btn primary">これにする</button>
@@ -38,7 +46,7 @@
         <div id="time-filter" class="chips" role="group" aria-label="所要時間"></div>
 
         <div id="combo-panel" hidden>
-          <p class="hint">使いたいワードだけONに。自分のワードも追加できます（追加したワードは右クリック／長押しで削除）。</p>
+          <p class="hint">使いたいワードだけONに。自分のワードも追加できます（追加したワードは × で削除）。</p>
           <div id="combo-slots"></div>
         </div>
       </section>

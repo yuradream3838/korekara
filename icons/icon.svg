@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#e0592a"/>
+  <!-- 曲がりながら進む道と、行き先の星 -->
+  <path d="M150 370 C 150 280, 250 300, 260 230 S 300 160, 330 160" fill="none" stroke="#fffaf2" stroke-width="34" stroke-linecap="round"/>
+  <circle cx="150" cy="370" r="26" fill="#fffaf2"/>
+  <path d="M356 112 l17 38 41 5 -30 28 8 41 -36 -20 -36 20 8 -41 -30 -28 41 -5z" fill="#fffaf2" stroke="#fffaf2" stroke-width="10" stroke-linejoin="round"/>
+</svg>

@@ -192,18 +192,21 @@ function renderCombo() {
         save();
         b.setAttribute("aria-pressed", String(c.enabled[w]));
       };
+      chips.append(b);
       if (c.custom.includes(w)) {
         b.classList.add("custom");
-        b.title = "長押しで削除";
-        b.oncontextmenu = (e) => {
-          e.preventDefault();
+        const del = document.createElement("button");
+        del.className = "chip-del";
+        del.textContent = "×";
+        del.setAttribute("aria-label", `${w}を削除`);
+        del.onclick = () => {
           c.custom = c.custom.filter((x) => x !== w);
           delete c.enabled[w];
           save();
           renderCombo();
         };
+        chips.append(del);
       }
-      chips.append(b);
     }
     const form = document.createElement("form");
     form.className = "add";
@@ -262,3 +265,26 @@ renderModes();
 renderTime();
 renderCombo();
 renderHistory();
+
+// --- インストール（PWA） ---
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+// Android / PC の Chrome では専用のインストールボタンを出す
+let installPrompt = null;
+const installBtn = $("#install");
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  installBtn.hidden = false;
+});
+installBtn.onclick = async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  installBtn.hidden = true;
+};
+window.addEventListener("appinstalled", () => (installBtn.hidden = true));
