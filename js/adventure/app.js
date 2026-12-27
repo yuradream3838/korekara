@@ -1,4 +1,5 @@
 import { ROLES, TOOLS } from "./roles.js";
+import { applyTheme } from "../shell.js";
 
 const STORE_KEY = "yoru:v1";
 const $ = (sel) => document.querySelector(sel);
@@ -57,9 +58,10 @@ function generate(roleKey, seed) {
 // --- 画面 ---
 
 function show(id) {
-  for (const s of document.querySelectorAll("main > section")) s.hidden = s.id !== id;
-  $("#nav").hidden = id === "select";
-  document.body.dataset.role = id === "select" ? "" : state.role;
+  for (const s of document.querySelectorAll("#adventure > main > section")) s.hidden = s.id !== `adv-${id}`;
+  $("#adv-nav").hidden = id === "select";
+  $("#adventure").dataset.role = id === "select" ? "" : state.role;
+  applyTheme();
   scrollTo(0, 0);
 }
 
@@ -120,7 +122,7 @@ function renderMission() {
   }
   $("#f-finding-label").textContent = role.finding;
   $("#f-question-label").textContent = `${role.question}（1行に1つ）`;
-  $("#record").reset();
+  $("#adv-record").reset();
   $("#m-saved").hidden = true;
   $("#nav-notebook").textContent = role.notebook;
 }
@@ -132,7 +134,7 @@ function saveRecord(e) {
   if (!finding && !questions.length) return;
   state.notes.unshift({ id: crypto.randomUUID?.() ?? String(Date.now()), mission, finding, questions, at: Date.now() });
   save();
-  $("#record").reset();
+  $("#adv-record").reset();
   $("#m-saved").hidden = false;
 }
 
@@ -170,8 +172,8 @@ function renderNotebook() {
   show("notebook");
 }
 
-$("#record").onsubmit = saveRecord;
-$("#reroll").onclick = () => newMission();
+$("#adv-record").onsubmit = saveRecord;
+$("#m-reroll").onclick = () => newMission();
 $("#nav-role").onclick = () => {
   renderSelect();
   show("select");

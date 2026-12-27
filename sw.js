@@ -1,13 +1,17 @@
 // オフラインでも開けるように、アプリ本体をキャッシュする
 // ファイルを更新したら VERSION を上げる
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `korekara-${VERSION}`;
 const ASSETS = [
   "./",
   "index.html",
   "css/style.css",
+  "css/adventure.css",
+  "js/shell.js",
   "js/app.js",
   "js/data.js",
+  "js/adventure/app.js",
+  "js/adventure/roles.js",
   "manifest.webmanifest",
   "icons/icon-192.png",
   "icons/icon-512.png",

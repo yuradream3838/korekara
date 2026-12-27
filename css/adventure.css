@@ -1,0 +1,179 @@
+/* 夜が基本。役割ごとに色・書体・雰囲気を切り替える */
+#adventure {
+  --bg: #0f1220;
+  --surface: #181c2e;
+  --ink: #e8e6f0;
+  --muted: #8f93a8;
+  --line: #2a2f47;
+  --accent: #c9b8ff;
+  --accent-ink: #0f1220;
+  --font: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --font-head: var(--font);
+}
+/* 探偵：深夜の事務所。セピアと明朝 */
+#adventure[data-role="detective"] {
+  --bg: #15110d;
+  --surface: #211a13;
+  --ink: #eadfcd;
+  --muted: #9c8c76;
+  --line: #3a2e22;
+  --accent: #d9a55b;
+  --font-head: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+}
+/* 探検家：夜営のテント。深い緑とランタン色 */
+#adventure[data-role="explorer"] {
+  --bg: #0d1712;
+  --surface: #14231b;
+  --ink: #e2ecdf;
+  --muted: #86a08f;
+  --line: #24392c;
+  --accent: #f0c35a;
+}
+/* 研究者：観測室。黒と計器の青、等幅 */
+#adventure[data-role="researcher"] {
+  --bg: #070b10;
+  --surface: #0e1620;
+  --ink: #d6ecf5;
+  --muted: #6f8a99;
+  --line: #1b2a38;
+  --accent: #5fd4ff;
+  --font-head: "SFMono-Regular", "Menlo", "Consolas", monospace;
+}
+#adventure {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.7;
+  transition: background 0.4s, color 0.4s;
+}
+#adventure main {
+  min-height: 100dvh;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(24px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));
+}
+#adventure button { font: inherit; color: inherit; cursor: pointer; }
+#adventure h1 { font-family: var(--font-head); font-size: 1.6rem; line-height: 1.4; margin: 0 0 16px; }
+#adventure h2 { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin: 24px 0 8px; letter-spacing: 0.05em; }
+#adventure .eyebrow { color: var(--accent); font-size: 0.9rem; margin: 0 0 8px; letter-spacing: 0.08em; }
+#adventure .hint { color: var(--muted); font-size: 0.85rem; }
+#adv-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+  background: var(--bg);
+}
+#adv-nav button { border: 0; background: none; color: var(--muted); font-size: 0.85rem; padding: 6px 0; }
+#adventure .role-list { display: grid; gap: 10px; }
+#adventure .role-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+#adventure .role-card b { font-size: 1.15rem; }
+#adventure .role-card small { color: var(--muted); }
+#adventure .role-card[data-role="detective"] { border-left: 4px solid #d9a55b; }
+#adventure .role-card[data-role="explorer"] { border-left: 4px solid #f0c35a; }
+#adventure .role-card[data-role="researcher"] { border-left: 4px solid #5fd4ff; }
+#adventure .sizes { display: flex; gap: 8px; }
+#adventure .sizes button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: none;
+}
+#adventure .sizes button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+#adventure .dossier {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+#adventure .dossier .kind { font-family: var(--font-head); color: var(--muted); font-size: 0.8rem; margin: 0 0 6px; }
+#adventure .dossier h1 { margin-bottom: 8px; }
+#adventure .brief { font-size: 1.05rem; margin: 0; }
+#adventure .tools { display: flex; flex-wrap: wrap; gap: 8px; }
+#adventure .tools a {
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+#adventure .tools a::after { content: " ↗"; }
+#adventure .questions { margin: 0; padding-left: 1.2em; }
+#adventure .record { display: grid; gap: 14px; margin-top: 20px; }
+#adventure .record label { display: grid; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+#adventure textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+#adventure .primary {
+  padding: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+#adventure .saved { color: var(--accent); margin: 0; font-size: 0.9rem; }
+#adventure .ghost {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+}
+#adventure .notes { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+#adventure .note {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 16px 12px;
+}
+#adventure .note .kind { color: var(--muted); font-size: 0.75rem; }
+#adventure .note h3 { font-family: var(--font-head); margin: 2px 0 6px; font-size: 1.05rem; padding-right: 24px; }
+#adventure .note .finding { margin: 0 0 8px; white-space: pre-wrap; }
+#adventure .qs { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+#adventure .qs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px dashed var(--line);
+  padding-top: 6px;
+  font-size: 0.9rem;
+}
+#adventure .qs li span::before { content: "？ "; color: var(--accent); }
+#adventure .follow {
+  flex: none;
+  border: 1px solid var(--line);
+  background: none;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+#adventure .note .del { position: absolute; top: 8px; right: 10px; border: 0; background: none; color: var(--muted); font-size: 1.1rem; }
